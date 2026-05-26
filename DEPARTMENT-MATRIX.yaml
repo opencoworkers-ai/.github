@@ -1,0 +1,165 @@
+# DEPARTMENT-MATRIX — opencoworkers-ai operating model
+#
+# Defines a many-to-many relationship between company DEPARTMENTS (each a repo
+# in this org) and functional PLUGINS (drawn from opensubagents-ai/coworker-plugins).
+#
+# A department repo's .claude/settings.json enables the plugins listed under
+# that department's `plugins:` key. When a Claude Code session opens in a
+# department repo, those plugins surface their skills / commands / agents.
+#
+# Plugin slugs match opensubagents-ai/coworker-plugins/<plugin>/ directory names.
+# Currently only `product-management` is built out; others land incrementally
+# (one plugin per PR) per coworker-plugins/docs/CONVENTIONS.md.
+
+company: opencoworkers.com
+
+departments:
+  AI_RESEARCH_ENGINEERING:
+    display_name: "AI RESEARCH & ENGINEERING"
+    repo: ai-research-engineering
+    plugins:
+      - engineering
+      - data
+
+  APPLIED_AI:
+    display_name: "APPLIED AI"
+    repo: applied-ai
+    plugins:
+      - engineering
+      - bio-research
+
+  COMMUNICATIONS:
+    display_name: "COMMUNICATIONS"
+    repo: communications
+    plugins:
+      - marketing
+      - productivity
+
+  COMPUTE:
+    display_name: "COMPUTE"
+    repo: compute
+    plugins:
+      - engineering
+
+  DATA_SCIENCE_ANALYTICS:
+    display_name: "DATA SCIENCE & ANALYTICS"
+    repo: data-science-analytics
+    plugins:
+      - data
+      - engineering
+
+  ENGINEERING_DESIGN_PRODUCT:
+    display_name: "ENGINEERING & DESIGN - PRODUCT"
+    repo: engineering-design-product
+    plugins:
+      - design
+      - engineering
+      - product-management
+
+  FINANCE:
+    display_name: "FINANCE"
+    repo: finance
+    plugins:
+      - finance
+      - operations
+
+  LEGAL:
+    display_name: "LEGAL"
+    repo: legal
+    plugins:
+      - legal
+
+  MARKETING_BRAND:
+    display_name: "MARKETING & BRAND"
+    repo: marketing-brand
+    plugins:
+      - marketing
+      - design
+
+  PEOPLE:
+    display_name: "PEOPLE"
+    repo: people
+    plugins:
+      - human-resources
+
+  PRODUCT_MANAGEMENT_SUPPORT_OPERATIONS:
+    display_name: "PRODUCT MANAGEMENT, SUPPORT, & OPERATIONS"
+    repo: product-management-support-operations
+    plugins:
+      - product-management
+      - customer-support
+      - operations
+
+  SAFEGUARDS_TRUST_SAFETY:
+    display_name: "SAFEGUARDS (TRUST & SAFETY)"
+    repo: safeguards-trust-safety
+    plugins:
+      - legal
+      - operations
+
+  SALES:
+    display_name: "SALES"
+    repo: sales
+    plugins:
+      - sales
+
+  SECURITY:
+    display_name: "SECURITY"
+    repo: security
+    plugins:
+      - engineering
+
+  SOFTWARE_ENGINEERING_INFRASTRUCTURE:
+    display_name: "SOFTWARE ENGINEERING - INFRASTRUCTURE"
+    repo: software-engineering-infrastructure
+    plugins:
+      - engineering
+      - enterprise-search
+
+  TECHNICAL_PROGRAM_MANAGEMENT:
+    display_name: "TECHNICAL PROGRAM MANAGEMENT"
+    repo: technical-program-management
+    plugins:
+      - operations
+      - productivity
+
+# Plugin inventory (build-out status). Source: opensubagents-ai/coworker-plugins
+plugins_status:
+  product-management:
+    status: scaffolded
+    upstream: anthropics/knowledge-work-plugins/product-management
+    location: opensubagents-ai/coworker-plugins/product-management/
+  engineering: { status: not_started, upstream: anthropics/knowledge-work-plugins/engineering }
+  design: { status: not_started, upstream: anthropics/knowledge-work-plugins/design }
+  data: { status: not_started, upstream: anthropics/knowledge-work-plugins/data }
+  marketing: { status: not_started, upstream: anthropics/knowledge-work-plugins/marketing }
+  finance: { status: not_started, upstream: anthropics/knowledge-work-plugins/finance }
+  legal: { status: not_started, upstream: anthropics/knowledge-work-plugins/legal }
+  operations: { status: not_started, upstream: anthropics/knowledge-work-plugins/operations }
+  productivity: { status: not_started, upstream: anthropics/knowledge-work-plugins/productivity }
+  human-resources: { status: not_started, upstream: anthropics/knowledge-work-plugins/human-resources }
+  customer-support: { status: not_started, upstream: anthropics/knowledge-work-plugins/customer-support }
+  sales: { status: not_started, upstream: anthropics/knowledge-work-plugins/sales }
+  bio-research: { status: not_started, upstream: anthropics/knowledge-work-plugins/bio-research }
+  enterprise-search: { status: not_started, upstream: anthropics/knowledge-work-plugins/enterprise-search }
+
+# Active department roster (which department repos have content vs are stubs)
+active:
+  - engineering-design-product   # first active coworker (this turn)
+
+stubs:
+  - ai-research-engineering
+  - applied-ai
+  - communications
+  - compute
+  - data-science-analytics
+  - finance
+  - legal
+  - marketing-brand
+  - people
+  - product-management-support-operations
+  - safeguards-trust-safety
+  - sales
+  - security
+  - software-engineering-infrastructure
+  - technical-program-management
